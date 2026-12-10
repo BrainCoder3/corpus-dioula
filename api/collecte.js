@@ -184,7 +184,7 @@ function metadata(row) {
 
 async function listPhrases() {
   const phrases = await database().query(
-    "SELECT phrases.id, phrases.prompt_fr AS text, COALESCE(phrases.category, 'Autres phrases') AS category, EXISTS ("
+    "SELECT phrases.id, phrases.prompt_fr AS text, COALESCE(phrases.category, 'Autres phrases') AS category, phrases.difficulty, EXISTS ("
     + "SELECT 1 FROM dioula_recordings AS recordings WHERE recordings.phrase_id = phrases.id"
     + ") AS taken FROM dioula_phrases AS phrases WHERE phrases.active AND phrases.prompt_fr IS NOT NULL ORDER BY phrases.id"
   );

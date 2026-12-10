@@ -3,6 +3,7 @@
 function manageCorpus() {
   const reviewStatus = $("review-status");
   const exportButton = $("export-link");
+  const recordsList = $("records-list");
   const promptLabels = { salutation: "Saluer", trajet: "Indiquer un trajet", ecole: "Parler de l’école", marche: "Faire un achat" };
   let authenticated = false;
   let records = [];
@@ -24,7 +25,7 @@ function manageCorpus() {
     $("review-content").hidden = !isAuthenticated;
     if (!isAuthenticated) {
       records = [];
-      $("records-list").replaceChildren();
+      recordsList.replaceChildren();
       updateCounts();
     }
   }
@@ -34,12 +35,21 @@ function manageCorpus() {
     message(reviewStatus, error.message, true);
   }
 
+  function needsTranscript(record) {
+    return !record.transcript?.trim();
+  }
+
+  function reviewLabel(record) {
+    if (needsTranscript(record)) return "À transcrire";
+    return record.verified ? "Vérifiée" : "À vérifier";
+  }
+
   function renderRecord(record) {
     const entry = createElement("article", undefined, "record-item");
     const heading = createElement("div", undefined, "record-heading");
     const title = createElement("h3", record.phrase_id ? "Phrase " + record.phrase_id
       : promptLabels[record.prompt] || "Phrase en dioula");
-    const tag = createElement("span", record.verified ? "Vérifiée" : "À vérifier",
+    const tag = createElement("span", reviewLabel(record),
       "record-tag " + (record.verified ? "verified" : "pending"));
     heading.append(title, tag);
 
@@ -93,8 +103,14 @@ function manageCorpus() {
         const data = await jsonRequest("update", {
           method: "PATCH", id: record.id, body: { transcript: text.value.trim(), verified: checked.checked }
         });
+        const wasMissingTranscript = needsTranscript(record);
         Object.assign(record, data.record);
-        tag.textContent = record.verified ? "Vérifiée" : "À vérifier";
+        const missingTranscript = needsTranscript(record);
+        if (wasMissingTranscript !== missingTranscript) {
+          if (missingTranscript) recordsList.prepend(entry);
+          else recordsList.append(entry);
+        }
+        tag.textContent = reviewLabel(record);
         tag.className = "record-tag " + (record.verified ? "verified" : "pending");
         updateCounts();
         message(reviewStatus, record.verified ? "Transcription vérifiée." : "Transcription enregistrée.");
@@ -145,7 +161,8 @@ function manageCorpus() {
     const data = await jsonRequest("list");
     if (!authenticated) return;
     records = data.records;
-    $("records-list").replaceChildren(...records.map(renderRecord));
+    const sorted = [...records].sort((a, b) => Number(needsTranscript(b)) - Number(needsTranscript(a)));
+    recordsList.replaceChildren(...sorted.map(renderRecord));
     $("records-empty").hidden = records.length > 0;
     updateCounts();
   }

@@ -2,6 +2,7 @@
 
 const params = new URLSearchParams(location.search);
 const demoMode = params.has("demo");
+const difficultyLevels = new Set(["facile", "intermediaire", "difficile"]);
 
 function readSession(key) {
   try { return sessionStorage.getItem(key); } catch { return null; }
@@ -13,6 +14,7 @@ function saveSession(key, value) {
 
 function collectPhrases() {
   const list = $("phrase-list");
+  const difficultyPicker = $("difficulty-levels");
   const phraseStatus = $("phrase-status");
   const status = $("record-status");
   const recordButton = $("record-button");
@@ -50,6 +52,7 @@ function collectPhrases() {
   });
 
   let phrases = [];
+  let difficulty = "facile";
   let selection;
   let phase = "idle";
   let clip;
@@ -64,6 +67,7 @@ function collectPhrases() {
   function refreshControls() {
     const canSelect = phase === "idle";
     const available = Boolean(selection && !selection.taken);
+    difficultyPicker.disabled = !canSelect;
     for (const entry of list.querySelectorAll("[data-phrase-id]")) {
       const active = Number(entry.dataset.phraseId) === selection?.id && available;
       entry.setAttribute("aria-pressed", String(active));
@@ -82,54 +86,75 @@ function collectPhrases() {
     $("consent-text").hidden = !["idle", "requesting"].includes(phase);
   }
 
-  function setPhrases(items) {
-    const signature = JSON.stringify(items);
-    if (signature !== JSON.stringify(phrases) || !list.childElementCount) {
-      phrases = items;
-      const activeId = document.activeElement?.dataset?.phraseId;
-      const scrollPosition = list.scrollTop;
-      const picked = phrases.find((item) => item.id === selection?.id);
-      if (selection && !picked?.taken && picked) selection = picked;
-      else if (selection && phase === "idle") selection = undefined;
-      const groups = new Map();
-      for (const item of phrases) {
-        const category = item.category || "Autres phrases";
-        if (!groups.has(category)) {
-          const group = createElement("section", undefined, "phrase-group");
-          const heading = createElement("h3", category, "phrase-group-title");
-          heading.id = "phrase-group-" + groups.size;
-          group.setAttribute("aria-labelledby", heading.id);
-          group.append(heading);
-          groups.set(category, group);
-        }
-        const button = createElement("button", undefined, "phrase-item");
-        button.type = "button";
-        button.dataset.phraseId = String(item.id);
-        button.classList.toggle("is-taken", item.taken);
-        const text = createElement(item.taken ? "del" : "span", item.text, "phrase-text");
-        text.lang = "fr";
-        button.append(text);
-        if (item.taken) button.append(createElement("span", "Déjà enregistrée", "phrase-label"));
-        button.addEventListener("click", () => {
-          if (phase !== "idle") return;
-          selection = item;
-          $("receipt").hidden = true;
-          message(status);
-          refreshControls();
-        });
-        groups.get(category).append(button);
-      }
-      list.replaceChildren(...groups.values());
+  function makePhraseGroup(title, headingId) {
+    const group = createElement("section", undefined, "phrase-group");
+    const heading = createElement("h3", title, "phrase-group-title");
+    heading.id = headingId;
+    group.setAttribute("aria-labelledby", heading.id);
+    group.append(heading);
+    return group;
+  }
+
+  function makePhraseButton(item) {
+    const button = createElement("button", undefined, "phrase-item");
+    button.type = "button";
+    button.dataset.phraseId = String(item.id);
+    button.classList.toggle("is-taken", item.taken);
+    const text = createElement(item.taken ? "del" : "span", item.text, "phrase-text");
+    text.lang = "fr";
+    button.append(text);
+    button.addEventListener("click", () => {
+      if (phase !== "idle" || item.taken) return;
+      selection = item;
+      $("receipt").hidden = true;
+      message(status);
       refreshControls();
-      list.scrollTop = scrollPosition;
-      if (activeId) {
-        const nextFocus = Array.from(list.querySelectorAll("button[data-phrase-id]")).find((button) => button.dataset.phraseId === activeId);
-        if (nextFocus && !nextFocus.disabled) nextFocus.focus({ preventScroll: true });
+    });
+    return button;
+  }
+
+  function renderPhrases(resetScroll = false) {
+    const visiblePhrases = phrases.filter((item) => item.difficulty === difficulty);
+    const activeId = document.activeElement?.dataset?.phraseId;
+    const scrollPosition = resetScroll ? 0 : list.scrollTop;
+    const groups = new Map();
+    const recordedButtons = [];
+    for (const item of visiblePhrases) {
+      const button = makePhraseButton(item);
+      if (item.taken) {
+        recordedButtons.push(button);
+        continue;
       }
+      const category = item.category || "Autres phrases";
+      if (!groups.has(category)) {
+        groups.set(category, makePhraseGroup(category, "phrase-group-" + groups.size));
+      }
+      groups.get(category).append(button);
     }
-    message(phraseStatus, !phrases.length ? "Aucune phrase disponible pour le moment."
-      : phrases.every((item) => item.taken) ? "Toutes les phrases ont été enregistrées." : "");
+    list.replaceChildren(...groups.values());
+    if (recordedButtons.length) {
+      const recordedGroup = makePhraseGroup("Déjà enregistrées", "phrase-group-recorded");
+      recordedGroup.classList.add("phrase-group-recorded");
+      recordedGroup.append(...recordedButtons);
+      list.append(recordedGroup);
+    }
+    message(phraseStatus, !visiblePhrases.length ? "Aucune phrase à ce niveau pour le moment."
+      : !groups.size ? "Toutes les phrases de ce niveau ont été enregistrées." : "");
     refreshControls();
+    list.scrollTop = scrollPosition;
+    if (activeId) {
+      const nextFocus = Array.from(list.querySelectorAll("button[data-phrase-id]")).find((button) => button.dataset.phraseId === activeId);
+      if (nextFocus && !nextFocus.disabled) nextFocus.focus({ preventScroll: true });
+    }
+  }
+
+  function setPhrases(items) {
+    if (JSON.stringify(items) === JSON.stringify(phrases) && list.childElementCount) return;
+    phrases = items;
+    if (phase === "idle" && selection) {
+      selection = phrases.find((item) => item.id === selection.id && item.difficulty === difficulty && !item.taken);
+    }
+    renderPhrases();
   }
 
   async function loadPhrases() {
@@ -143,6 +168,7 @@ function collectPhrases() {
         id: item.id,
         text: item.text,
         category: typeof item.category === "string" ? item.category.trim() : "",
+        difficulty: difficultyLevels.has(item.difficulty) ? item.difficulty : "facile",
         taken: demoMode ? demoTaken.has(item.id) : item.taken
       })));
       $("reload-phrases").hidden = true;
@@ -332,6 +358,13 @@ function collectPhrases() {
   }
 
   recordButton.addEventListener("click", startRecording);
+  difficultyPicker.addEventListener("change", (event) => {
+    if (phase !== "idle" || !difficultyLevels.has(event.target.value)) return;
+    difficulty = event.target.value;
+    selection = undefined;
+    message(status);
+    if (phrases.length) renderPhrases(true);
+  });
   stopButton.addEventListener("click", stopRecording);
   sendButton.addEventListener("click", sendClip);
   retryButton.addEventListener("click", sendClip);

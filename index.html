@@ -34,6 +34,14 @@
       <div class="collection-card">
         <section class="phrase-section" aria-labelledby="phrase-heading">
           <h2 id="phrase-heading">Phrases du quotidien</h2>
+          <fieldset id="difficulty-levels" class="difficulty-levels" aria-controls="phrase-list">
+            <legend>Niveau</legend>
+            <div class="difficulty-options">
+              <label><input type="radio" name="difficulty" value="facile" checked><span>Facile</span></label>
+              <label><input type="radio" name="difficulty" value="intermediaire"><span>Intermédiaire</span></label>
+              <label><input type="radio" name="difficulty" value="difficile"><span>Difficile</span></label>
+            </div>
+          </fieldset>
           <p id="phrase-status" class="status" role="status" aria-live="polite">Chargement des phrases…</p>
           <div id="phrase-list" class="phrase-list" role="group" aria-labelledby="phrase-heading"></div>
           <button id="reload-phrases" type="button" class="text-button" hidden>Réessayer</button>

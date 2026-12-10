@@ -3,152 +3,542 @@
     {
       "id": 101,
       "fr": "Bonjour, tu as bien dormi ?",
-      "category": "Salutations"
+      "category": "Salutations",
+      "difficulty": "facile"
     },
     {
       "id": 102,
       "fr": "Comment va ta famille ?",
-      "category": "Salutations"
+      "category": "Salutations",
+      "difficulty": "facile"
     },
     {
       "id": 103,
       "fr": "Merci, ça m’a fait plaisir de te voir.",
-      "category": "Salutations"
+      "category": "Salutations",
+      "difficulty": "facile"
     },
     {
       "id": 104,
       "fr": "On se voit demain matin.",
-      "category": "Salutations"
+      "category": "Salutations",
+      "difficulty": "facile"
     },
     {
       "id": 105,
       "fr": "Bonsoir, entre et assieds-toi.",
-      "category": "Salutations"
+      "category": "Salutations",
+      "difficulty": "facile"
     },
     {
       "id": 106,
       "fr": "Les enfants jouent dans la cour.",
-      "category": "Famille et maison"
+      "category": "Famille et maison",
+      "difficulty": "facile"
     },
     {
       "id": 107,
       "fr": "Tu peux fermer la porte ?",
-      "category": "Famille et maison"
+      "category": "Famille et maison",
+      "difficulty": "facile"
     },
     {
       "id": 108,
       "fr": "Il reste du riz pour ce soir.",
-      "category": "Famille et maison"
+      "category": "Famille et maison",
+      "difficulty": "facile"
     },
     {
       "id": 109,
       "fr": "J’ai mis de l’eau à chauffer.",
-      "category": "Famille et maison"
+      "category": "Famille et maison",
+      "difficulty": "facile"
     },
     {
       "id": 110,
       "fr": "Ma sœur rentre avant le dîner.",
-      "category": "Famille et maison"
+      "category": "Famille et maison",
+      "difficulty": "facile"
     },
     {
       "id": 111,
       "fr": "Combien coûtent ces tomates ?",
-      "category": "Au marché"
+      "category": "Au marché",
+      "difficulty": "facile"
     },
     {
       "id": 112,
       "fr": "Donnez-moi deux mangues, s’il vous plaît.",
-      "category": "Au marché"
+      "category": "Au marché",
+      "difficulty": "facile"
     },
     {
       "id": 113,
       "fr": "Est-ce que vous avez de la monnaie ?",
-      "category": "Au marché"
+      "category": "Au marché",
+      "difficulty": "facile"
     },
     {
       "id": 114,
       "fr": "Je cherche du riz et de l’huile.",
-      "category": "Au marché"
+      "category": "Au marché",
+      "difficulty": "facile"
     },
     {
       "id": 115,
       "fr": "C’est un peu trop cher pour moi.",
-      "category": "Au marché"
+      "category": "Au marché",
+      "difficulty": "facile"
     },
     {
       "id": 116,
       "fr": "Où est l’arrêt de bus ?",
-      "category": "Déplacements"
+      "category": "Déplacements",
+      "difficulty": "facile"
     },
     {
       "id": 117,
       "fr": "Ce taxi va au marché ?",
-      "category": "Déplacements"
+      "category": "Déplacements",
+      "difficulty": "facile"
     },
     {
       "id": 118,
       "fr": "Tourne à gauche après le pont.",
-      "category": "Déplacements"
+      "category": "Déplacements",
+      "difficulty": "facile"
     },
     {
       "id": 119,
       "fr": "Je t’attends devant la boutique.",
-      "category": "Déplacements"
+      "category": "Déplacements",
+      "difficulty": "facile"
     },
     {
       "id": 120,
       "fr": "On peut y aller à pied.",
-      "category": "Déplacements"
+      "category": "Déplacements",
+      "difficulty": "facile"
     },
     {
       "id": 121,
       "fr": "À quelle heure commence le cours ?",
-      "category": "École et travail"
+      "category": "École et travail",
+      "difficulty": "facile"
     },
     {
       "id": 122,
       "fr": "J’ai oublié mon cahier à la maison.",
-      "category": "École et travail"
+      "category": "École et travail",
+      "difficulty": "facile"
     },
     {
       "id": 123,
       "fr": "J’ai presque fini mon travail.",
-      "category": "École et travail"
+      "category": "École et travail",
+      "difficulty": "facile"
     },
     {
       "id": 124,
       "fr": "On fait une pause quand on a fini ?",
-      "category": "École et travail"
+      "category": "École et travail",
+      "difficulty": "facile"
     },
     {
       "id": 125,
       "fr": "Le professeur a écrit la date au tableau.",
-      "category": "École et travail"
+      "category": "École et travail",
+      "difficulty": "facile"
     },
     {
       "id": 126,
       "fr": "Pouvez-vous m’aider à porter ce sac ?",
-      "category": "Demander de l’aide"
+      "category": "Demander de l’aide",
+      "difficulty": "facile"
     },
     {
       "id": 127,
       "fr": "Tu peux parler un peu plus lentement ?",
-      "category": "Demander de l’aide"
+      "category": "Demander de l’aide",
+      "difficulty": "facile"
     },
     {
       "id": 128,
       "fr": "Je ne trouve plus mon téléphone.",
-      "category": "Demander de l’aide"
+      "category": "Demander de l’aide",
+      "difficulty": "facile"
     },
     {
       "id": 129,
       "fr": "Je peux emprunter ton stylo ?",
-      "category": "Demander de l’aide"
+      "category": "Demander de l’aide",
+      "difficulty": "facile"
     },
     {
       "id": 130,
       "fr": "Pouvez-vous me montrer le chemin ?",
-      "category": "Demander de l’aide"
+      "category": "Demander de l’aide",
+      "difficulty": "facile"
+    },
+    {
+      "id": 131,
+      "fr": "Excuse-moi, je suis arrivé en retard parce que le bus était plein.",
+      "category": "Salutations",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 132,
+      "fr": "Je suis content de te revoir après tout ce temps.",
+      "category": "Salutations",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 133,
+      "fr": "Passe chez moi demain matin, on pourra prendre le thé ensemble.",
+      "category": "Salutations",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 134,
+      "fr": "Salue ta mère de ma part quand tu rentreras à la maison.",
+      "category": "Salutations",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 135,
+      "fr": "Merci de m’avoir attendu, j’ai dû passer à la boutique.",
+      "category": "Salutations",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 136,
+      "fr": "Préviens-moi quand le repas est prêt, je suis encore dans la cour.",
+      "category": "Famille et maison",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 137,
+      "fr": "J’ai mis les mangues sur la table pour que les enfants les partagent.",
+      "category": "Famille et maison",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 138,
+      "fr": "On va rentrer le linge avant que la pluie commence.",
+      "category": "Famille et maison",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 139,
+      "fr": "Peux-tu surveiller le feu pendant que je vais chercher de l’eau ?",
+      "category": "Famille et maison",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 140,
+      "fr": "Ma sœur a rangé la cuisine pendant que je préparais le repas.",
+      "category": "Famille et maison",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 141,
+      "fr": "Je vais prendre ces oignons, mais gardez-moi aussi un peu de piment.",
+      "category": "Au marché",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 142,
+      "fr": "Si les bananes sont mûres, mettez-m’en trois dans ce sac.",
+      "category": "Au marché",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 143,
+      "fr": "Je repasserai dans l’après-midi quand vous aurez reçu les tomates.",
+      "category": "Au marché",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 144,
+      "fr": "Chez l’autre vendeuse, les mangues étaient moins chères ce matin.",
+      "category": "Au marché",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 145,
+      "fr": "Je n’ai qu’un gros billet, est-ce que vous pouvez me rendre la monnaie ?",
+      "category": "Au marché",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 146,
+      "fr": "Attends-moi à l’arrêt de bus, j’arrive dans quelques minutes.",
+      "category": "Déplacements",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 147,
+      "fr": "Descends devant le marché, puis traverse la rue quand les voitures s’arrêtent.",
+      "category": "Déplacements",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 148,
+      "fr": "J’ai pris un autre chemin parce qu’il y avait trop de voitures.",
+      "category": "Déplacements",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 149,
+      "fr": "Demande au chauffeur s’il peut nous déposer près de l’école.",
+      "category": "Déplacements",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 150,
+      "fr": "On ferait mieux de partir tôt pour éviter la chaleur.",
+      "category": "Déplacements",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 151,
+      "fr": "Range ton cahier après avoir recopié la phrase au tableau.",
+      "category": "École et travail",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 152,
+      "fr": "Je finirai ce travail demain matin, avant l’arrivée des clients.",
+      "category": "École et travail",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 153,
+      "fr": "J’ai prêté mon stylo à ma voisine parce qu’elle avait perdu le sien.",
+      "category": "École et travail",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 154,
+      "fr": "Quand tu auras terminé, viens me montrer ce que tu as écrit.",
+      "category": "École et travail",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 155,
+      "fr": "Je peux ouvrir la boutique ce matin si tu dois partir tôt.",
+      "category": "École et travail",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 156,
+      "fr": "Aide-moi à soulever le panier, il est trop lourd pour moi.",
+      "category": "Demander de l’aide",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 157,
+      "fr": "Peux-tu m’appeler quand le chauffeur sera arrivé devant la maison ?",
+      "category": "Demander de l’aide",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 158,
+      "fr": "Je n’ai pas entendu la dernière phrase, tu peux la répéter ?",
+      "category": "Demander de l’aide",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 159,
+      "fr": "Tu peux me montrer comment on ouvre cette porte de l’intérieur ?",
+      "category": "Demander de l’aide",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 160,
+      "fr": "J’ai perdu mon bracelet, aide-moi à regarder sous la table.",
+      "category": "Demander de l’aide",
+      "difficulty": "intermediaire"
+    },
+    {
+      "id": 161,
+      "fr": "Si tu vois ma tante avant moi, dis-lui que j’ai bien reçu son message et que je passerai chez elle après le marché.",
+      "category": "Salutations",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 162,
+      "fr": "J’aurais aimé rester discuter avec toi, mais les enfants m’attendent à la maison et je leur ai promis de rentrer avant la nuit.",
+      "category": "Salutations",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 163,
+      "fr": "Quand je suis passé te saluer hier, ton voisin m’a dit que tu étais déjà parti et que tu rentrerais seulement ce matin.",
+      "category": "Salutations",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 164,
+      "fr": "Même si on se parle souvent au téléphone, ça me fait plaisir qu’on puisse enfin s’asseoir ensemble et prendre le temps de discuter.",
+      "category": "Salutations",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 165,
+      "fr": "Je croyais que tu viendrais avec ta sœur, alors je lui ai aussi préparé du thé, mais on pourra en boire quand elle arrivera.",
+      "category": "Salutations",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 166,
+      "fr": "Si les enfants ont encore faim après le repas, donne-leur les bananes qui sont dans le panier, mais garde-en une pour leur frère.",
+      "category": "Famille et maison",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 167,
+      "fr": "Ma mère m’a dit de fermer la fenêtre avant de sortir, alors je suis rentré la fermer quand j’ai vu que le vent se levait.",
+      "category": "Famille et maison",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 168,
+      "fr": "J’avais laissé la marmite sur le feu pour réchauffer le riz, mais le petit m’a appelé depuis la cour et j’ai oublié de revenir.",
+      "category": "Famille et maison",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 169,
+      "fr": "Pendant que tu aides les enfants à se préparer, je vais ranger la cour pour que tout soit prêt avant l’arrivée de nos voisins.",
+      "category": "Famille et maison",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 170,
+      "fr": "On pensait déjeuner dehors, mais comme le ciel s’est couvert, on a rentré les chaises et on a mis la table près de la fenêtre.",
+      "category": "Famille et maison",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 171,
+      "fr": "Si vous me faites un meilleur prix pour les deux paniers, je les prends maintenant, sinon je reviendrai demain avec un peu plus d’argent.",
+      "category": "Au marché",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 172,
+      "fr": "La vendeuse m’avait dit que les mangues seraient mûres aujourd’hui, mais comme elles sont encore dures, je vais plutôt prendre des bananes.",
+      "category": "Au marché",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 173,
+      "fr": "Je vous avais réservé des tomates pour ce soir et je les ai mises de côté, parce que ça part vite quand il fait frais.",
+      "category": "Au marché",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 174,
+      "fr": "Lorsque le marché sera moins animé, je reviendrai vous voir pour demander le prix du tissu que vous m’avez montré la semaine dernière.",
+      "category": "Au marché",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 175,
+      "fr": "J’ai déjà acheté le riz et l’huile pour le repas, alors s’il me reste assez de monnaie, je prendrai aussi des oignons et du piment.",
+      "category": "Au marché",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 176,
+      "fr": "Le chauffeur nous a dit de l’attendre devant la pharmacie, mais quand nous sommes arrivés, son taxi était de l’autre côté de la rue.",
+      "category": "Déplacements",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 177,
+      "fr": "Si on rate le dernier bus, on pourra marcher jusqu’au prochain carrefour et demander à un chauffeur de nous ramener à la maison.",
+      "category": "Déplacements",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 178,
+      "fr": "Comme la rue devant l’école était bloquée après la pluie, on a fait le tour du marché avant de retrouver nos amis à l’arrêt.",
+      "category": "Déplacements",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 179,
+      "fr": "Quand tu descends du car, traverse seulement quand la voie est libre, puis attends-moi à l’ombre devant la première boutique que tu verras.",
+      "category": "Déplacements",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 180,
+      "fr": "Je pensais arriver avant midi, mais le bus s’est arrêté deux fois en route, alors j’ai prévenu ma sœur qu’elle pouvait manger sans moi.",
+      "category": "Déplacements",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 181,
+      "fr": "Le professeur a dit qu’on pouvait travailler à deux, à condition que chacun soit capable d’expliquer comment nous avons trouvé la réponse.",
+      "category": "École et travail",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 182,
+      "fr": "J’allais fermer la boutique quand une cliente est revenue chercher le panier qu’elle avait laissé devant la porte plus tôt dans la journée.",
+      "category": "École et travail",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 183,
+      "fr": "Si tu n’as pas compris l’exercice, reprends d’abord l’exemple du tableau, puis demande à ton voisin comment il a fait pour trouver la réponse.",
+      "category": "École et travail",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 184,
+      "fr": "Quand mon collègue m’a dit qu’il ne viendrait pas ce matin, j’ai commencé par servir les clients qui attendaient devant la boutique.",
+      "category": "École et travail",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 185,
+      "fr": "J’avais préparé mon cahier hier soir, mais je l’ai laissé sur la table en partant, alors j’ai demandé une feuille à mon voisin.",
+      "category": "École et travail",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 186,
+      "fr": "Je ne sais plus dans quelle direction partir, alors si vous allez vers le marché, est-ce que je peux vous suivre jusqu’au carrefour ?",
+      "category": "Demander de l’aide",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 187,
+      "fr": "Pourrais-tu prêter ton téléphone à ma sœur le temps qu’elle appelle notre père, puisque le sien s’est éteint pendant le trajet ?",
+      "category": "Demander de l’aide",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 188,
+      "fr": "Si tu as un moment après avoir fini ton travail, peux-tu m’aider à déplacer l’armoire qui bloque l’entrée de la cour ?",
+      "category": "Demander de l’aide",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 189,
+      "fr": "La vendeuse m’a expliqué comment aller à la gare, mais j’ai oublié à quel carrefour il fallait tourner, pourriez-vous me le montrer ?",
+      "category": "Demander de l’aide",
+      "difficulty": "difficile"
+    },
+    {
+      "id": 190,
+      "fr": "Tu peux prévenir les enfants que je les attends devant l’école, et leur dire de rester à l’ombre s’ils sortent avant que j’arrive ?",
+      "category": "Demander de l’aide",
+      "difficulty": "difficile"
     }
   ]
 }

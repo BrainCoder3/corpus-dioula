@@ -9,6 +9,8 @@ ALTER TABLE public.dioula_phrases
     ADD COLUMN IF NOT EXISTS category text
         CHECK (category IS NULL OR char_length(btrim(category)) BETWEEN 1 AND 120),
     ADD COLUMN IF NOT EXISTS active boolean NOT NULL DEFAULT true,
+    ADD COLUMN IF NOT EXISTS difficulty text NOT NULL DEFAULT 'facile'
+        CHECK (difficulty IN ('facile', 'intermediaire', 'difficile')),
     ALTER COLUMN text DROP NOT NULL;
 
 ALTER TABLE public.dioula_recordings
