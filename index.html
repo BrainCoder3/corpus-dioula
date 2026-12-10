@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corpus dioula</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="shared.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="./">
+        <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Corpus dioula</span>
+      </a>
+      <a id="mode-link" class="mode-link" href="./" hidden>Revenir à la collecte</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="welcome-panel" class="welcome" aria-labelledby="welcome-heading" hidden>
+      <h1 id="welcome-heading">Fais entendre ta voix en dioula</h1>
+      <p id="welcome-description">Corpus dioula rassemble de courts extraits pour évaluer la reconnaissance vocale en dioula. Choisis une phrase en français, dis-la en dioula avec tes mots, puis envoie ton extrait.</p>
+      <button id="start-collection" class="button button-primary" type="button">Commencer</button>
+    </section>
+    <section id="collect-panel" aria-labelledby="collect-heading" hidden>
+      <div class="intro">
+        <h1 id="collect-heading" tabindex="-1">Enregistre une phrase en dioula</h1>
+        <p id="intro-description">Choisis une phrase en français et dis-la en dioula avec tes mots.</p>
+      </div>
+
+      <div class="collection-card">
+        <section class="phrase-section" aria-labelledby="phrase-heading">
+          <h2 id="phrase-heading">Phrases en français à traduire</h2>
+          <p id="phrase-status" class="status" role="status" aria-live="polite">Chargement des phrases…</p>
+          <div id="phrase-list" class="phrase-list" role="group" aria-labelledby="phrase-heading"></div>
+          <button id="reload-phrases" type="button" class="text-button" hidden>Réessayer</button>
+        </section>
+
+        <section class="recorder" aria-label="Enregistreur">
+          <p id="picked-phrase" class="picked-phrase" lang="fr" hidden></p>
+          <div id="recording-indicator" class="recording-indicator" hidden>
+            <span class="record-dot" aria-hidden="true"></span>
+            <span>Dis la phrase en dioula</span>
+            <time id="record-timer">00:00</time>
+          </div>
+          <p id="consent-text" class="consent">En lançant le micro, tu acceptes l’enregistrement et l’envoi de ta voix pour ce projet de recherche. Les responsables du corpus peuvent écouter ton extrait.</p>
+          <div id="optional-field" class="field" hidden>
+            <label for="optional-transcript">Écris ce que tu as dit en dioula <span class="optional-label">(facultatif)</span></label>
+            <textarea id="optional-transcript" lang="dyu" rows="2" maxlength="1000"></textarea>
+          </div>
+          <div class="record-buttons">
+            <button id="record-button" class="button button-primary" type="button" aria-describedby="consent-text" disabled><span class="record-dot" aria-hidden="true"></span> Enregistrer</button>
+            <button id="stop-button" class="button button-primary" type="button" hidden>Arrêter</button>
+            <button id="send-button" class="button button-primary" type="button" hidden>Envoyer l’extrait</button>
+            <button id="retry-button" class="button button-primary" type="button" hidden>Réessayer l’envoi</button>
+            <button id="discard-button" class="text-button" type="button" hidden>Annuler</button>
+          </div>
+          <p id="record-status" class="status" role="status" aria-live="polite"></p>
+          <details id="receipt" class="receipt" hidden>
+            <summary>Demander le retrait de mon extrait</summary>
+            <p>Communique cet identifiant à la personne qui organise la collecte.</p>
+            <code id="receipt-id"></code>
+          </details>
+        </section>
+      </div>
+      <footer class="credits">Phrases françaises issues de <a href="https://github.com/facebookresearch/flores/tree/main/flores200" target="_blank" rel="noreferrer">FLORES-200 (équipe NLLB, Meta AI)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.</footer>
+    </section>
+  </main>
+</body>
+</html>

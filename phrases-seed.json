@@ -1,0 +1,107 @@
+{
+  "source": "https://github.com/facebookresearch/flores/tree/main/flores200",
+  "license": "CC BY-SA 4.0",
+  "attribution": "FLORES-200, Meta AI / NLLB Team (2022). Sélection de phrases alignées en français (fra_Latn) et en dioula (dyu_Latn) issues de dev et devtest, textes repris tels quels. Licence : https://creativecommons.org/licenses/by-sa/4.0/. Article : https://arxiv.org/abs/2207.04672.",
+  "phrases": [
+    {
+      "id": 1,
+      "text": "Wari fitini kosô denw bènan ko bèfô.",
+      "fr": "Pour quelques pièces de monnaie, des enfants vous raconteront l’histoire."
+    },
+    {
+      "id": 2,
+      "text": "N' nisôkadi kamasoron môgôw bé fè ka n'dèmè.",
+      "fr": "Je suis heureux qu'il y ait des gens qui soient prêts à me soutenir."
+    },
+    {
+      "id": 3,
+      "text": "Ordinatèrw yé tara bi ka fotow ani vidéow dlan.",
+      "fr": "De nos jours, les ordinateurs sont utilisés pour modifier des photos et des vidéos."
+    },
+    {
+      "id": 4,
+      "text": "Mogo kanka ka kow tchaman le djaté minan dougou tagaw ra.",
+      "fr": "Il y a de nombreuses choses à prendre en considération avant et pendant que vous voyagez."
+    },
+    {
+      "id": 5,
+      "text": "A ka kan ni lèèri tilantchè yé ka yaalayaala bènbèbènni dougou la.",
+      "fr": "Cela vaut la peine de se promener pendant une demi-heure dans ce village fascinant."
+    },
+    {
+      "id": 6,
+      "text": "Nii dougouyé siguiyôrôyé kabô sogo ni kônôn fasougou chaama.",
+      "fr": "La région abrite également une très grande variété d'espèces animales et d'oiseaux."
+    },
+    {
+      "id": 7,
+      "text": "Daga sigui yôrô kèreinkèrein dôw yé djitanba dôw boro dénbayatiguiw yé.",
+      "fr": "Certains festivals disposent d'aires de camping spéciales pour les familles avec de jeunes enfants."
+    },
+    {
+      "id": 8,
+      "text": "Sé be insecti fanba bolo k ow kama kourou kofê.",
+      "fr": "La plupart des insectes ont l’avantage de pouvoir replier leurs ailes le long du corps."
+    },
+    {
+      "id": 9,
+      "text": "siratumanan, dugumênênininw sôrôdasiya be tagama suufê ô kôfê o be lô ka Lafiya tilefê.",
+      "fr": "Durant la période nomade, les fourmis légionnaires marchent la nuit et s'arrêtent pour camper le jour."
+    },
+    {
+      "id": 10,
+      "text": "Mogo bè sèbèli kè sissan ordinateriw la, ow tè manougou crayon kala la habada.",
+      "fr": "Les gens écrivent maintenant des messages sur des écrans d'ordinateur, sans jamais avoir à s'approcher d'un taille-crayon."
+    },
+    {
+      "id": 11,
+      "text": "Interineti bé grupu ani jamala kunafolilafenw ladjèn.",
+      "fr": "Internet allie des éléments de communication de masse et de communication interpersonnelle."
+    },
+    {
+      "id": 12,
+      "text": "Janva sèguèsèguè djaabi béna lassé djamama intèrinèti dô kan.",
+      "fr": "Le résultat de l'analyse du tracé sera publié sur un site Web public."
+    },
+    {
+      "id": 13,
+      "text": "Tuma fana yé tchogomi an bé kow mèni dan djateminè.",
+      "fr": "Le temps est également un moyen de comparer la durée (longueur) des événements."
+    },
+    {
+      "id": 14,
+      "text": "Fotow la Sariya ani video enregistrement bê bé kénléyé.",
+      "fr": "Les règles concernant la photographie régulière s'appliquent également à l'enregistrement vidéo, voire même davantage."
+    },
+    {
+      "id": 15,
+      "text": "Cellili ye farikoro niman fe misenman leye.",
+      "fr": "Une cellule est la plus petite unité structurelle et fonctionnelle d'un organisme vivant."
+    },
+    {
+      "id": 16,
+      "text": "Gazi be dôgôyala ni be ka mataga téré tchèmala la.",
+      "fr": "Le gaz se raréfie à mesure que l'on s'éloigne du centre du Soleil."
+    },
+    {
+      "id": 17,
+      "text": "Souponpédji bé yèrèman a kounandji aniu a kounandia kosson.",
+      "fr": "Le jus de chou change de couleur en fonction de l’acidité ou de la basicité (alcalinité) du produit chimique."
+    },
+    {
+      "id": 18,
+      "text": "Jabaranin kibaroh ka sisi gbema botoh turu yiri la yira.",
+      "fr": "Les reportages télévisés montrent de la fumée blanche provenant de l'usine."
+    },
+    {
+      "id": 19,
+      "text": "Fèsèfèsè dô daminè nan ka sègèsègè li kè.",
+      "fr": "Une enquête a été ouverte."
+    },
+    {
+      "id": 20,
+      "text": "Ni yé kèko nafama dô ka walew ni minanw faranfasi.",
+      "fr": "Il s'agit d'un excellent moyen de faire la distinction entre certains verbes et objets."
+    }
+  ]
+}

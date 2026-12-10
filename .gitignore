@@ -1,0 +1,12 @@
+.vercel
+.env*
+data/
+public-site/
+node_modules/
+.neon
+.agents/
+.codex/
+skills-lock.json
+server.py
+Lancer_collecte.cmd
+Acces_prives*

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestion du corpus dioula</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="browser-store.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="gestion.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="/">
+        <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Corpus dioula</span>
+      </a>
+      <a class="mode-link" href="/">Revenir à la collecte</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="review-panel" aria-labelledby="review-heading" hidden>
+      <div class="intro review-intro">
+        <div>
+          <h1 id="review-heading">Gestion du corpus</h1>
+          <p>Écoute, vérifie et exporte les extraits reçus.</p>
+        </div>
+        <dl id="metrics" class="metrics" aria-label="État du corpus" hidden>
+          <div><dt>Extraits</dt><dd id="count-recordings">0</dd></div>
+          <div><dt>Vérifiés</dt><dd id="count-verified">0</dd></div>
+          <div><dt>Locuteurs</dt><dd id="count-speakers">0</dd></div>
+        </dl>
+      </div>
+      <div class="archive">
+        <form id="admin-login" class="admin-login" hidden>
+          <div class="field">
+            <label for="admin-password">Mot de passe de gestion</label>
+            <input id="admin-password" type="password" maxlength="128" autocomplete="current-password" required>
+          </div>
+          <button id="login-button" type="submit" class="button button-primary">Se connecter</button>
+        </form>
+        <p id="review-status" class="status review-status" role="status" aria-live="polite"></p>
+        <div id="review-content" hidden>
+          <div class="review-header">
+            <h2>Extraits du corpus</h2>
+            <div class="review-buttons">
+              <button id="export-link" type="button" class="button button-primary" disabled>Exporter les extraits vérifiés</button>
+              <button id="logout-button" type="button" class="text-button">Se déconnecter</button>
+            </div>
+          </div>
+          <p id="records-empty" class="empty-state">Aucun extrait pour l’instant.</p>
+          <div id="records-list" class="records-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

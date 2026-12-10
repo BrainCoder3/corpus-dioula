@@ -1,0 +1,15 @@
+*
+!index.html
+!app.js
+!shared.js
+!gestion.html
+!gestion.js
+!browser-store.js
+!styles.css
+!vercel.json
+!.vercelignore
+!package.json
+!package-lock.json
+!build.mjs
+!api
+!api/collecte.js
