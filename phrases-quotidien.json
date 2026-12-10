@@ -1,0 +1,154 @@
+{
+  "phrases": [
+    {
+      "id": 101,
+      "fr": "Bonjour, tu as bien dormi ?",
+      "category": "Salutations"
+    },
+    {
+      "id": 102,
+      "fr": "Comment va ta famille ?",
+      "category": "Salutations"
+    },
+    {
+      "id": 103,
+      "fr": "Merci, ça m’a fait plaisir de te voir.",
+      "category": "Salutations"
+    },
+    {
+      "id": 104,
+      "fr": "On se voit demain matin.",
+      "category": "Salutations"
+    },
+    {
+      "id": 105,
+      "fr": "Bonsoir, entre et assieds-toi.",
+      "category": "Salutations"
+    },
+    {
+      "id": 106,
+      "fr": "Les enfants jouent dans la cour.",
+      "category": "Famille et maison"
+    },
+    {
+      "id": 107,
+      "fr": "Tu peux fermer la porte ?",
+      "category": "Famille et maison"
+    },
+    {
+      "id": 108,
+      "fr": "Il reste du riz pour ce soir.",
+      "category": "Famille et maison"
+    },
+    {
+      "id": 109,
+      "fr": "J’ai mis de l’eau à chauffer.",
+      "category": "Famille et maison"
+    },
+    {
+      "id": 110,
+      "fr": "Ma sœur rentre avant le dîner.",
+      "category": "Famille et maison"
+    },
+    {
+      "id": 111,
+      "fr": "Combien coûtent ces tomates ?",
+      "category": "Au marché"
+    },
+    {
+      "id": 112,
+      "fr": "Donnez-moi deux mangues, s’il vous plaît.",
+      "category": "Au marché"
+    },
+    {
+      "id": 113,
+      "fr": "Est-ce que vous avez de la monnaie ?",
+      "category": "Au marché"
+    },
+    {
+      "id": 114,
+      "fr": "Je cherche du riz et de l’huile.",
+      "category": "Au marché"
+    },
+    {
+      "id": 115,
+      "fr": "C’est un peu trop cher pour moi.",
+      "category": "Au marché"
+    },
+    {
+      "id": 116,
+      "fr": "Où est l’arrêt de bus ?",
+      "category": "Déplacements"
+    },
+    {
+      "id": 117,
+      "fr": "Ce taxi va au marché ?",
+      "category": "Déplacements"
+    },
+    {
+      "id": 118,
+      "fr": "Tourne à gauche après le pont.",
+      "category": "Déplacements"
+    },
+    {
+      "id": 119,
+      "fr": "Je t’attends devant la boutique.",
+      "category": "Déplacements"
+    },
+    {
+      "id": 120,
+      "fr": "On peut y aller à pied.",
+      "category": "Déplacements"
+    },
+    {
+      "id": 121,
+      "fr": "À quelle heure commence le cours ?",
+      "category": "École et travail"
+    },
+    {
+      "id": 122,
+      "fr": "J’ai oublié mon cahier à la maison.",
+      "category": "École et travail"
+    },
+    {
+      "id": 123,
+      "fr": "J’ai presque fini mon travail.",
+      "category": "École et travail"
+    },
+    {
+      "id": 124,
+      "fr": "On fait une pause quand on a fini ?",
+      "category": "École et travail"
+    },
+    {
+      "id": 125,
+      "fr": "Le professeur a écrit la date au tableau.",
+      "category": "École et travail"
+    },
+    {
+      "id": 126,
+      "fr": "Pouvez-vous m’aider à porter ce sac ?",
+      "category": "Demander de l’aide"
+    },
+    {
+      "id": 127,
+      "fr": "Tu peux parler un peu plus lentement ?",
+      "category": "Demander de l’aide"
+    },
+    {
+      "id": 128,
+      "fr": "Je ne trouve plus mon téléphone.",
+      "category": "Demander de l’aide"
+    },
+    {
+      "id": 129,
+      "fr": "Je peux emprunter ton stylo ?",
+      "category": "Demander de l’aide"
+    },
+    {
+      "id": 130,
+      "fr": "Pouvez-vous me montrer le chemin ?",
+      "category": "Demander de l’aide"
+    }
+  ]
+}

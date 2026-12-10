@@ -184,9 +184,9 @@ function metadata(row) {
 
 async function listPhrases() {
   const phrases = await database().query(
-    "SELECT phrases.id, phrases.prompt_fr AS text, EXISTS ("
+    "SELECT phrases.id, phrases.prompt_fr AS text, COALESCE(phrases.category, 'Autres phrases') AS category, EXISTS ("
     + "SELECT 1 FROM dioula_recordings AS recordings WHERE recordings.phrase_id = phrases.id"
-    + ") AS taken FROM dioula_phrases AS phrases WHERE phrases.prompt_fr IS NOT NULL ORDER BY phrases.id"
+    + ") AS taken FROM dioula_phrases AS phrases WHERE phrases.active AND phrases.prompt_fr IS NOT NULL ORDER BY phrases.id"
   );
   return json(200, { phrases });
 }
@@ -219,20 +219,24 @@ async function submit(request) {
     "INSERT INTO dioula_recordings "
     + "(id, upload_fingerprint, phrase_id, speaker_code, prompt, transcript, duration_ms, audio_mime, audio, consent_version, participant_transcript) "
     + "SELECT $1, $2, phrases.id, $4, 'libre', '', $5, $6, decode($7, 'base64'), 'collecte-dioula-v2', $8 "
-    + "FROM dioula_phrases AS phrases WHERE phrases.id = $3 AND phrases.prompt_fr IS NOT NULL "
+    + "FROM dioula_phrases AS phrases WHERE phrases.id = $3 AND phrases.active AND phrases.prompt_fr IS NOT NULL "
     + "ON CONFLICT DO NOTHING RETURNING " + COLUMNS,
     [id, fingerprint, phraseId, speaker, body.duration_ms, type, encoded, participantTranscript]
   );
   if (created) return json(201, { record: metadata(created) });
 
   const [existing] = await sql.query(
-    "SELECT recordings.upload_fingerprint, recordings.created_at "
+    "SELECT recordings.upload_fingerprint, recordings.created_at, phrases.active, phrases.prompt_fr IS NOT NULL AS has_prompt "
     + "FROM dioula_phrases AS phrases LEFT JOIN dioula_recordings AS recordings ON recordings.id = $1 "
-    + "WHERE phrases.id = $2 AND (phrases.prompt_fr IS NOT NULL OR recordings.id IS NOT NULL)",
+    + "WHERE phrases.id = $2",
     [id, phraseId]
   );
   if (!existing) throw new RequestError(404, "Cette phrase n’existe plus.", "phrase_missing");
   if (!existing.upload_fingerprint) {
+    if (!existing.active) {
+      throw new RequestError(409, "Cette phrase n’est plus disponible. Choisis-en une autre.", "phrase_unavailable");
+    }
+    if (!existing.has_prompt) throw new RequestError(404, "Cette phrase n’existe plus.", "phrase_missing");
     throw new RequestError(409, "Cette phrase a déjà été enregistrée. Choisis-en une autre.", "phrase_taken");
   }
   if (existing.upload_fingerprint !== fingerprint) {

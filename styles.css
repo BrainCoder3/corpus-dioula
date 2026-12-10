@@ -92,15 +92,23 @@ h1[tabindex="-1"]:focus { outline: none; }
 .phrase-section, .recorder { padding: 19px 22px; }
 h2 { color: var(--green-dark); font-size: 17px; font-weight: 690; letter-spacing: -.036em; }
 .phrase-list {
-  max-height: 226px;
+  max-height: min(44vh, 320px);
   margin: 9px 0 -3px;
   padding: 2px 3px 3px;
   overflow: auto;
   scrollbar-gutter: stable;
   display: grid;
-  gap: 7px;
+  gap: 13px;
 }
 .phrase-list:empty { display: none; }
+.phrase-group { min-width: 0; display: grid; gap: 7px; }
+.phrase-group-title {
+  padding: 2px 2px 4px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 720;
+}
+.phrase-group + .phrase-group { padding-top: 8px; border-top: 1px solid var(--line); }
 .phrase-item {
   width: 100%;
   min-height: 45px;
@@ -135,9 +143,7 @@ h2 { color: var(--green-dark); font-size: 17px; font-weight: 690; letter-spacing
   background: #f4f5eb;
 }
 .picked-phrase { font-weight: 650; color: var(--green-dark); overflow-wrap: anywhere; }
-.consent, .receipt, .credits { color: var(--muted); font-size: 12px; }
-.credits { margin: 14px 0 0; }
-.credits a { color: inherit; text-underline-offset: 2px; }
+.consent, .receipt { color: var(--muted); font-size: 12px; }
 .receipt summary { cursor: pointer; width: fit-content; }
 .receipt code { overflow-wrap: anywhere; color: var(--green-dark); }
 .recording-indicator {
@@ -244,7 +250,7 @@ h2 { color: var(--green-dark); font-size: 17px; font-weight: 690; letter-spacing
   .intro { margin-bottom: 15px; }
   .intro p { margin-top: 7px; font-size: 14px; }
   .phrase-section, .recorder, .archive { padding: 14px 13px; }
-  .phrase-list { max-height: 198px; }
+  .phrase-list { max-height: min(40vh, 260px); }
   .phrase-item { gap: 4px 8px; }
   .phrase-text { font-size: 14px; }
   .phrase-label { font-size: 10px; }

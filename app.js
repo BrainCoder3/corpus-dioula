@@ -87,10 +87,21 @@ function collectPhrases() {
     if (signature !== JSON.stringify(phrases) || !list.childElementCount) {
       phrases = items;
       const activeId = document.activeElement?.dataset?.phraseId;
+      const scrollPosition = list.scrollTop;
       const picked = phrases.find((item) => item.id === selection?.id);
       if (selection && !picked?.taken && picked) selection = picked;
       else if (selection && phase === "idle") selection = undefined;
-      list.replaceChildren(...phrases.map((item) => {
+      const groups = new Map();
+      for (const item of phrases) {
+        const category = item.category || "Autres phrases";
+        if (!groups.has(category)) {
+          const group = createElement("section", undefined, "phrase-group");
+          const heading = createElement("h3", category, "phrase-group-title");
+          heading.id = "phrase-group-" + groups.size;
+          group.setAttribute("aria-labelledby", heading.id);
+          group.append(heading);
+          groups.set(category, group);
+        }
         const button = createElement("button", undefined, "phrase-item");
         button.type = "button";
         button.dataset.phraseId = String(item.id);
@@ -106,11 +117,14 @@ function collectPhrases() {
           message(status);
           refreshControls();
         });
-        return button;
-      }));
+        groups.get(category).append(button);
+      }
+      list.replaceChildren(...groups.values());
+      refreshControls();
+      list.scrollTop = scrollPosition;
       if (activeId) {
-        const nextFocus = Array.from(list.children).find((button) => button.dataset.phraseId === activeId);
-        if (nextFocus && !nextFocus.classList.contains("is-taken")) nextFocus.focus();
+        const nextFocus = Array.from(list.querySelectorAll("button[data-phrase-id]")).find((button) => button.dataset.phraseId === activeId);
+        if (nextFocus && !nextFocus.disabled) nextFocus.focus({ preventScroll: true });
       }
     }
     message(phraseStatus, !phrases.length ? "Aucune phrase disponible pour le moment."
@@ -128,6 +142,7 @@ function collectPhrases() {
       setPhrases(data.phrases.map((item) => ({
         id: item.id,
         text: item.text,
+        category: typeof item.category === "string" ? item.category.trim() : "",
         taken: demoMode ? demoTaken.has(item.id) : item.taken
       })));
       $("reload-phrases").hidden = true;
@@ -245,12 +260,16 @@ function collectPhrases() {
     });
   }
 
-  function finishClip() {
-    const id = clip.phraseId;
+  function resetClip() {
     clip = undefined;
     selection = undefined;
     phase = "idle";
     version++;
+  }
+
+  function finishClip() {
+    const id = clip.phraseId;
+    resetClip();
     setPhrases(phrases.map((item) => item.id === id ? { ...item, taken: true } : item));
   }
 
@@ -292,6 +311,12 @@ function collectPhrases() {
       if (error.status === 409 && error.code === "phrase_taken") {
         finishClip();
         message(status, "Cette phrase vient d’être enregistrée par quelqu’un. Choisis-en une autre.", true);
+        loadPhrases();
+      } else if (error.code === "phrase_unavailable") {
+        const id = clip.phraseId;
+        resetClip();
+        setPhrases(phrases.filter((item) => item.id !== id));
+        message(status, "Cette phrase a été retirée. Choisis-en une autre.", true);
         loadPhrases();
       } else if (error.status === 409) {
         clip = undefined;

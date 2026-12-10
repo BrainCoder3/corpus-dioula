@@ -5,7 +5,11 @@ CREATE TABLE IF NOT EXISTS public.dioula_phrases (
 
 ALTER TABLE public.dioula_phrases
     ADD COLUMN IF NOT EXISTS prompt_fr text
-        CHECK (prompt_fr IS NULL OR char_length(btrim(prompt_fr)) BETWEEN 1 AND 1000);
+        CHECK (prompt_fr IS NULL OR char_length(btrim(prompt_fr)) BETWEEN 1 AND 1000),
+    ADD COLUMN IF NOT EXISTS category text
+        CHECK (category IS NULL OR char_length(btrim(category)) BETWEEN 1 AND 120),
+    ADD COLUMN IF NOT EXISTS active boolean NOT NULL DEFAULT true,
+    ALTER COLUMN text DROP NOT NULL;
 
 ALTER TABLE public.dioula_recordings
     ADD COLUMN IF NOT EXISTS phrase_id integer REFERENCES public.dioula_phrases (id),
