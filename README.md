@@ -1,27 +1,53 @@
 # Corpus dioula
 
-Prototype de collecte audio et de transcription humaine pour préparer un jeu d’évaluation de la reconnaissance vocale en dioula.
+A small web platform I built to collect spoken Dioula and turn it into verified audio–text pairs.
 
-## Collecter en ligne
+I speak Dioula. When I tested speech recognition tools on it, they did badly. Whisper does not list Dioula among its languages, and models that do cover it, like Meta's MMS, have very little data behind them. Before I can say how badly a model does, I need a test set with real speakers and transcriptions I trust. This project is how I am building that test set.
 
-- [Formulaire de collecte](https://corpus-dioula-noe.vercel.app/). Une courte page présente le projet à la première visite. Le volontaire choisit une phrase du quotidien en français parmi trois niveaux, chacun organisé par rubrique, la traduit à voix haute en dioula puis envoie son enregistrement. Il peut écrire en dioula ce qu’il a dit. Les phrases à enregistrer sont affichées en premier. Une fois l’extrait reçu, la phrase est barrée et placée en bas pour tous les visiteurs.
-- [Gestion du corpus](https://corpus-dioula-noe.vercel.app/gestion). Après connexion, les extraits dont la transcription de référence est vide apparaissent en premier. Tu peux écouter, transcrire, valider, supprimer et exporter les paires audio-texte vérifiées.
-- [Démo pour le CV](https://corpus-dioula-noe.vercel.app/?demo). Chaque visiteur peut essayer le même parcours avec son micro. Les essais de la démo restent dans son navigateur.
+**Try it:** [demo](https://corpus-dioula-noe.vercel.app/?demo) (your recordings stay in your browser, nothing is sent)
 
-Les contributions en ligne sont conservées dans le projet Neon `corpus-dioula`, sur sa branche `main`. La branche `test-collecte` permet de vérifier les évolutions du schéma. Le serveur Vercel utilise un rôle SQL limité à la lecture du catalogue et à la gestion des enregistrements de cette collecte.
+Version française : [README.fr.md](README.fr.md)
 
-Chaque extrait reste lié à la phrase française choisie. Si le volontaire écrit ce qu’il a dit en dioula, sa proposition reste disponible pour la relecture. Écoute l’audio, saisis ou corrige le texte effectivement prononcé et valide la transcription. Si tu retires un extrait associé à une phrase active, elle redevient disponible.
+## How it works
 
-Le catalogue public contient 90 phrases originales réparties en trois niveaux et six rubriques dans `phrases-quotidien.json`. Le fichier `phrases-seed.json` conserve le premier catalogue, issu de [FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) par Meta AI / NLLB Team (2022), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+1. A volunteer picks a short everyday sentence in French. There are 90 of them: 30 easy, 30 intermediate, 30 hard, spread over six themes (greetings, family and home, the market, getting around, school and work, asking for help).
+2. They say it aloud in Dioula and record it in the browser (25 seconds max).
+3. If they can, they also write down what they said in Dioula.
+4. In a private admin page, I listen to each clip, write or correct the reference transcription, and mark it verified.
+5. Verified pairs are exported as audio files plus a CSV manifest, ready to score an ASR model (WER / CER).
 
-## Déployer
+Each sentence is recorded only once. Once a clip comes in, the sentence moves to the bottom of the list for everyone, so the corpus spreads across all the sentences instead of piling up on the first ones.
 
-1. Applique `schema.sql`, puis `phrase-collection.sql` à la base Neon. Importe `id`, `fr`, `category` et `difficulty` de `phrases-quotidien.json` vers `id`, `prompt_fr`, `category` et `difficulty` de `public.dioula_phrases`, avec `active = true`. Pour retirer une phrase du catalogue public, passe son champ `active` à `false` en conservant son identifiant et ses enregistrements.
-2. Renseigne les variables secrètes `DATABASE_URL`, `DIOULA_ADMIN_HASH` (hachage SHA-256 hexadécimal du mot de passe de gestion) et `DIOULA_SESSION_KEY` (clé aléatoire de session) dans Vercel.
-3. Lance `npm ci` puis `npm run build` pour vérifier la compilation. Vercel sert les fichiers de `public-site/` et la fonction `api/collecte.js`.
+## Where it stands
 
-Les exports de gestion contiennent les fichiers audio d’origine et le manifeste CSV des extraits vérifiés.
+- Ten volunteers have tested the platform so far.
+- Goal: about 100 different voices before running a first evaluation.
+- Next step: score `facebook/mms-1b-all` and a fine-tuned Dioula Whisper on the verified clips, and look at which kinds of sentences fail.
 
-## Préparer une évaluation
+## Choices I made
 
-Pour un premier essai, vérifie plusieurs voix et thèmes et consigne le nombre de locuteurs et de paires vérifiées. Conserve des codes distincts entre les groupes d’entraînement et d’évaluation si tu utilises ces données pour les deux. Les transcriptions humaines servent de référence pour comparer les sorties d’un système de reconnaissance.
+- **Consent first.** No recording is accepted without explicit consent, and each volunteer is identified only by a code, not a name.
+- **Limits on uploads.** Audio is capped at 2 MB and 25 s, and every field is checked on the server and again in the database.
+- **The admin side is locked down.** The password is stored only as a SHA-256 hash, sessions are signed cookies (HttpOnly, SameSite=Strict, 8 hours), and the database role used by the app can only touch this collection.
+- **Strict browser headers.** Only the microphone is allowed; a Content-Security-Policy blocks outside scripts.
+
+## Limits
+
+- Few speakers so far, and most of them are students, so accents and ages are not varied enough yet.
+- The prompts are French sentences translated on the spot, not spontaneous speech. People may simplify when they translate.
+- There is no agreed spelling for written Dioula, so two correct transcriptions can differ. That makes WER harsh; CER is probably fairer here.
+- No evaluation has been run yet. This repo is the data side only.
+
+## Stack
+
+Plain JavaScript (no framework), a Vercel serverless function (`api/collecte.js`), and a Neon PostgreSQL database.
+
+## Run your own copy
+
+1. Apply `schema.sql`, then `phrase-collection.sql`, to a PostgreSQL database. Load `phrases-quotidien.json` into `public.dioula_phrases` with `active = true`.
+2. Set three secrets: `DATABASE_URL`, `DIOULA_ADMIN_HASH` (SHA-256 hex of the admin password) and `DIOULA_SESSION_KEY` (a random key).
+3. `npm ci && npm run build`, then deploy on Vercel.
+
+## Credits
+
+The first sentence list (`phrases-seed.json`) came from [FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) by Meta AI / NLLB Team (2022), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The 90 everyday sentences now used are my own.
